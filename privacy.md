@@ -42,8 +42,8 @@
 
 TestFlight でお使いの場合、クラッシュの記録や送ったフィードバックが Apple から開発者に共有されることがあります（[Apple の TestFlight のプライバシー](https://www.apple.com/legal/privacy/data/ja/test-flight/)）。
 
-お問い合わせ：hatsunetsu7@gmail.com
+お問い合わせ：doubleswing.official@gmail.com
 
 制定日：2026 年 9 月 19 日
 
-改定日：2026 年 11 月 30 日
+改定日：2026 年 12 月 3 日
