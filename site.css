@@ -58,6 +58,8 @@ main { flex: 1; }
 /* 赤い丸は、打ったボールの落ちた所の印 */
 .button::before { content: ""; width: 12px; height: 12px; margin: 1px; border-radius: 50%; background: var(--red); }
 .button.green { background: var(--green); color: #FFFFFF; }
+button.button { border: 0; font-family: inherit; cursor: pointer; }
+.button:disabled { opacity: 0.5; cursor: default; }
 .button.green::before { width: 9px; height: 9px; margin: 2.5px; box-shadow: 0 0 0 2px #FFFFFF; }
 .note { font-size: 14px; font-weight: 500; }
 
@@ -118,8 +120,8 @@ main { flex: 1; }
 .doc { max-width: 760px; padding-top: 48px; padding-bottom: 88px; font-size: 16px; line-height: 1.9; color: var(--text); word-break: normal; text-wrap: pretty; }
 .doc h1 { margin: 0 0 28px; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 6.4vw, 34px); line-height: 1.4; color: var(--ink); word-break: keep-all; }
 .doc h2 { margin: 48px 0 14px; padding-left: 12px; border-left: 6px solid var(--green); font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--ink); word-break: keep-all; }
-.doc p, .doc ul, .doc table { margin: 0 0 16px; }
-.doc ul { padding-left: 1.4em; }
+.doc p, .doc ul, .doc ol, .doc table { margin: 0 0 16px; }
+.doc ul, .doc ol { padding-left: 1.4em; }
 .doc li + li { margin-top: 6px; }
 .doc a { color: var(--green); text-underline-offset: 3px; overflow-wrap: anywhere; }
 /* 文書の表は「項目｜内容」の 2 列だけ（特商法）。見出しの行は出さない */

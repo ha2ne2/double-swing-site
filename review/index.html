@@ -1,0 +1,44 @@
+---
+title: DoubleSwing – sample swing for App Review
+description: A sample golf swing video for App Review.
+lang: en
+robots: noindex
+---
+<h1>DoubleSwing – sample swing for App Review</h1>
+<p>Save the sample swing to Photos, then import it in the app.</p>
+<p><button id="save" class="button green" style="width: 100%" disabled>Preparing…</button></p>
+<p class="note">Tap the button, then choose “Save Video” in the share sheet.</p>
+
+<h2>If the button does not work</h2>
+<ol>
+<li>Touch and hold this link: <a href="/review/sample-swing.mov">sample-swing.mov</a> (13 MB)</li>
+<li>Choose “Download Linked File”.</li>
+<li>Open the Files app → Downloads, and open the video.</li>
+<li>Tap Share → “Save Video”.</li>
+</ol>
+
+<script>
+// 開いたときに動画を読んでおき、押した操作の中で共有のメニューを開く（操作の外で呼ぶと Safari が断る）
+const button = document.getElementById('save');
+let file = null;
+fetch('/review/sample-swing.mov')
+  .then((response) => {
+    if (!response.ok) throw new Error(response.status);
+    return response.blob();
+  })
+  .then((blob) => {
+    file = new File([blob], 'sample-swing.mov', { type: 'video/quicktime' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      button.disabled = false;
+      button.textContent = 'Save the sample video to Photos';
+    } else {
+      button.textContent = 'Not available here – use the steps below';
+    }
+  })
+  .catch(() => {
+    button.textContent = 'Could not load the video – use the steps below';
+  });
+button.addEventListener('click', () => {
+  navigator.share({ files: [file] }).catch(() => {});
+});
+</script>
