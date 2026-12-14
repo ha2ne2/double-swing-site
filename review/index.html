@@ -4,10 +4,16 @@ description: A sample golf swing video for App Review.
 lang: en
 robots: noindex
 ---
+<style>
+  /* 共有のメニューは画面の下の 6 割ほどを覆う（iPhone の Safari）。開いたままでも手順が読めるよう、手順をボタンの上に置き、上を詰める */
+  .doc { padding-top: 24px; }
+  .doc h1 { margin-bottom: 12px; }
+  .steps { font-size: 18px; font-weight: 800; line-height: 1.5; color: var(--ink); }
+</style>
 <h1>DoubleSwing – sample swing for App Review</h1>
-<p>Save the sample swing to Photos, then import it in the app.</p>
+<p class="steps">Tap the button, then choose “Save Video”.</p>
 <p><button id="save" class="button green" style="width: 100%" disabled>Preparing…</button></p>
-<p class="note">Tap the button, then choose “Save Video” in the share sheet.</p>
+<p>The video is saved to Photos. Then import it in the app.</p>
 
 <h2>If the button does not work</h2>
 <ol>
