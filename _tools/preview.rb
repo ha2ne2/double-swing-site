@@ -31,10 +31,11 @@ Dir.children(src).each do |name|
     FileUtils.cp(path, out)
     next
   end
-  page = {}
+  # Jekyll と同じページの住所（index.html は /、ほかは /<名前>.html）
+  page = { 'url' => name == 'index.html' ? '/' : "/#{File.basename(name, '.*')}.html" }
   if front
     _, yaml, text = text.split(/^---\n/, 3)
-    page = YAML.load(yaml) || {}
+    page.merge!(YAML.load(yaml) || {})
   end
   if File.extname(name) == '.md'
     body = Kramdown::Document.new(text, input: 'GFM', hard_wrap: false).to_html

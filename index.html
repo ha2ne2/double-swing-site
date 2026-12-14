@@ -1,20 +1,21 @@
 ---
 layout: default
 home: true
+title: ダブルスイング（DoubleSwing）｜ゴルフの弾道測定・スイング分析アプリ
 ---
 <section class="band hero">
 <div class="wrap hero-body">
 <div class="hero-copy">
 <h1>ダブルスイング（DoubleSwing）</h1>
 <p class="display headline"><span>iPhone が、</span><span>弾道測定器に。</span></p>
-<p class="lead">練習場で<wbr>後ろから<wbr>撮るだけで、<wbr>1&#160;球ごとの<wbr>飛距離が<wbr>わかり、<wbr>好きな<wbr>スイングと<wbr>並べて<wbr>比べられます。</p>
+<p class="lead">ゴルフ練習場で<wbr>後ろから<wbr>撮るだけで、<wbr>1&#160;球ごとの<wbr>飛距離が<wbr>わかり、<wbr>好きな<wbr>スイングと<wbr>並べて<wbr>比べられます。</p>
 <div class="cta">
 <a class="button" href="https://apps.apple.com/app/id6813794473">App Store で見る</a>
 <span class="note">iOS&#160;26 以降の iPhone</span>
 </div>
 </div>
 <figure class="hero-shot"><div>
-<img src="/img/dist-top.jpg" alt="打ったボールに赤い線が伸び、307yd と出たリプレイ">
+<img src="/img/dist-top.jpg" fetchpriority="high" alt="打ったボールに赤い線が伸び、307yd と出たリプレイ">
 <span>リプレイ</span>
 </div></figure>
 </div>
@@ -84,3 +85,24 @@ home: true
 <a class="button green" href="https://apps.apple.com/app/id6813794473">App Store で見る</a>
 <span class="note">iOS&#160;26 以降の iPhone</span>
 </section>
+
+<!-- 検索エンジン向けの、サイトとアプリの情報 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "name": "ダブルスイング", "alternateName": "DoubleSwing", "url": "{{ site.url }}/", "inLanguage": "ja" },
+    {
+      "@type": "MobileApplication",
+      "name": "ダブルスイング",
+      "alternateName": "DoubleSwing",
+      "description": "{{ site.description }}",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "url": "https://apps.apple.com/app/id6813794473",
+      "image": "{{ site.url }}/img/icon.png",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    }
+  ]
+}
+</script>

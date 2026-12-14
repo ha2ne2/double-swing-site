@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ページを足したら、ここにも足す（住所は .html を付けない） -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://doubleswing.app/</loc></url>
+  <url><loc>https://doubleswing.app/support</loc></url>
+  <url><loc>https://doubleswing.app/terms</loc></url>
+  <url><loc>https://doubleswing.app/privacy</loc></url>
+  <url><loc>https://doubleswing.app/tokushoho</loc></url>
+</urlset>

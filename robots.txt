@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# 審査の人が取り込む見本の動画。検索には出さない
+Disallow: /review/
+
+Sitemap: https://doubleswing.app/sitemap.xml

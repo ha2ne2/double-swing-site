@@ -1,5 +1,6 @@
 title: ダブルスイング（DoubleSwing）
-description: 練習場で後ろから撮るだけで、1 球ごとの飛距離がわかり、好きなスイングと並べて比べられる iPhone のアプリ。
+description: 練習場で後ろから撮るだけで、iPhone がゴルフの弾道測定器に。1 球ごとの飛距離がわかり、好きなスイングと並べて比べられます。
+url: https://doubleswing.app
 # どのページも _layouts/default.html（頭と足）に入れる
 defaults:
   - scope:
