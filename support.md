@@ -17,5 +17,3 @@
 ## そのほかのお問い合わせ
 
 doubleswing.official@gmail.com
-
-[利用規約](terms) ・ [プライバシーポリシー](privacy) ・ [特定商取引法に基づく表記](tokushoho)

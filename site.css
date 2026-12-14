@@ -1,0 +1,135 @@
+/* ダブルスイングの公式サイトの見た目。全部のページが _layouts/default.html からこれを読む */
+
+:root {
+  --green: #217A3F;
+  --ink: #0E1A12;
+  --text: #3B4A40;
+  --red: #E5322B;
+  --line: #E1E8E3;
+  --jp: 'M PLUS 1p', 'Hiragino Sans', system-ui, sans-serif;
+  --display: 'Dela Gothic One', 'Hiragino Sans', sans-serif;
+  --number: 'Barlow Condensed', sans-serif;
+}
+
+body {
+  margin: 0;
+  /* 中身が短いページでも、足を画面の下に付ける */
+  min-height: 100vh; display: flex; flex-direction: column;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--jp);
+  /* 日本語は文節の切れ目（<wbr>）でだけ折る */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+img { display: block; max-width: 100%; }
+
+main { flex: 1; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+
+/* 芝の帯：頭とトップの緑の段 */
+.band {
+  background-color: var(--green);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 96px, rgba(255, 255, 255, 0) 96px 192px);
+  color: #FFFFFF;
+}
+
+.site-head { padding-top: 20px; padding-bottom: 20px; display: flex; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: 0.04em; white-space: nowrap; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+
+.site-foot { background: #0E2A1A; color: #E3F2E8; }
+.site-foot .wrap { padding-top: 32px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px; font-weight: 500; }
+.site-foot a { display: inline-flex; align-items: center; min-height: 44px; color: #E3F2E8; text-decoration: none; }
+.site-foot small { margin-left: auto; font-size: 13px; color: #A9C4B2; }
+
+/* 共通の部品 */
+.display { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.3; }
+.num { font-family: var(--number); font-style: italic; font-weight: 800; font-size: 18px; letter-spacing: 0.06em; color: #C62A23; }
+.band .num { color: #FFFFFF; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 58px; padding: 0 30px; border-radius: 8px;
+  background: #FFFFFF; color: var(--ink); font-weight: 800; font-size: 18px; text-decoration: none;
+  box-shadow: 0 6px 0 rgba(14, 26, 18, 0.25);
+}
+/* 赤い丸は、打ったボールの落ちた所の印 */
+.button::before { content: ""; width: 12px; height: 12px; margin: 1px; border-radius: 50%; background: var(--red); }
+.button.green { background: var(--green); color: #FFFFFF; }
+.button.green::before { width: 9px; height: 9px; margin: 2.5px; box-shadow: 0 0 0 2px #FFFFFF; }
+.note { font-size: 14px; font-weight: 500; }
+
+/* トップ：最初の段 */
+.hero { overflow-x: clip; }
+.hero-body { padding-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; }
+.hero-copy { flex: 1 1 460px; min-width: 0; container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+.hero-copy h1 { margin: 0; background: var(--ink); font-size: 15px; font-weight: 800; letter-spacing: 0.06em; padding: 6px 12px; border-radius: 4px; }
+.headline { line-height: 1.2; font-size: clamp(34px, 12.4cqi, 92px); }
+.headline span { display: block; white-space: nowrap; }
+.hero .lead { margin: 0; max-width: 30em; font-size: clamp(16px, 4.2cqi, 19px); line-height: 1.85; font-weight: 500; color: #F1F8F3; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.hero-shot { flex: 1 1 360px; min-width: 0; margin: 0; display: flex; justify-content: center; }
+.hero-shot div { position: relative; width: 100%; max-width: 400px; transform: rotate(2deg); }
+.hero-shot img { width: 100%; aspect-ratio: 886 / 990; object-fit: cover; border-radius: 10px; border: 6px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 30px 60px rgba(6, 32, 16, 0.45); }
+.hero-shot span { position: absolute; top: 22px; left: -14px; background: var(--red); font-weight: 800; font-size: 15px; letter-spacing: 0.1em; padding: 6px 14px; border-radius: 4px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); white-space: nowrap; }
+
+/* 打ったボールの線が伸びて落ちる */
+.flight { display: block; width: 100%; height: clamp(90px, 12vw, 160px); margin-top: 24px; }
+.flight path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: flight 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) 0.4s forwards; }
+.flight circle { transform-box: fill-box; transform-origin: center; opacity: 0; animation: landed 3s ease-out forwards; }
+@keyframes flight { to { stroke-dashoffset: 0; } }
+@keyframes landed { 0%, 70% { opacity: 0; transform: scale(0.6); } 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .flight path { animation: none; stroke-dashoffset: 0; }
+  .flight circle { animation: none; opacity: 1; }
+}
+
+/* トップ：できること */
+.section { padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(64px, 8vw, 104px); display: flex; flex-direction: column; gap: 40px; }
+.features h2 { font-size: clamp(30px, 4vw, 44px); }
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
+.feature { display: flex; flex-direction: column; gap: 14px; }
+.feature-shot { position: relative; margin-bottom: 4px; }
+.feature-shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.stat { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: baseline; gap: 4px; background: var(--ink); color: #FFFFFF; padding: 4px 14px 6px; border-radius: 6px; font-family: var(--number); font-style: italic; font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; }
+.stat small { font-size: 22px; color: #FF5A50; }
+.stat small.jp { font-family: var(--jp); font-style: normal; }
+.feature h3 { margin: 0; font-size: 24px; font-weight: 800; }
+.feature p { margin: 0; font-size: 16px; line-height: 1.85; color: var(--text); }
+
+/* トップ：ゲーム */
+.games-head { display: flex; flex-direction: column; gap: 16px; }
+.games h2 { font-size: clamp(30px, 4.4vw, 52px); }
+.games .lead { margin: 0; max-width: 34em; font-size: 17px; line-height: 1.85; font-weight: 500; color: #F1F8F3; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 28px 20px; }
+.game { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.game img { width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: 24px; border: 5px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 20px 40px rgba(6, 32, 16, 0.35); }
+.game figcaption { background: var(--ink); font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 4px; white-space: nowrap; }
+
+/* トップ：最後の段 */
+.get { align-items: center; gap: 22px; text-align: center; }
+.get img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 24px rgba(14, 26, 18, 0.18); }
+.get .display { font-size: clamp(28px, 6vw, 40px); white-space: nowrap; }
+.get .note { color: var(--text); }
+
+/* 規約などの文書のページ（Markdown から作る） */
+.doc { max-width: 760px; padding-top: 48px; padding-bottom: 88px; font-size: 16px; line-height: 1.9; color: var(--text); word-break: normal; text-wrap: pretty; }
+.doc h1 { margin: 0 0 28px; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 6.4vw, 34px); line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.doc h2 { margin: 48px 0 14px; padding-left: 12px; border-left: 6px solid var(--green); font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.doc p, .doc ul, .doc table { margin: 0 0 16px; }
+.doc ul { padding-left: 1.4em; }
+.doc li + li { margin-top: 6px; }
+.doc a { color: var(--green); text-underline-offset: 3px; overflow-wrap: anywhere; }
+/* 文書の表は「項目｜内容」の 2 列だけ（特商法）。見出しの行は出さない */
+.doc table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.doc td { padding: 12px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc thead { display: none; }
+.doc td:first-child { width: 11em; font-weight: 800; color: var(--ink); word-break: keep-all; }
+@media (max-width: 560px) {
+  /* スマホでは、項目の下に内容を置く */
+  .doc tr, .doc td { display: block; }
+  .doc td { padding: 0 0 12px; border: 0; }
+  .doc td:first-child { width: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+}
