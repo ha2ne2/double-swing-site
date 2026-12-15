@@ -61,7 +61,6 @@ main { flex: 1; }
 button.button { border: 0; font-family: inherit; cursor: pointer; }
 .button:disabled { opacity: 0.5; cursor: default; }
 .button.green::before { width: 9px; height: 9px; margin: 2.5px; box-shadow: 0 0 0 2px #FFFFFF; }
-.note { font-size: 14px; font-weight: 500; }
 
 /* トップ：最初の段 */
 .hero { overflow-x: clip; }
@@ -72,6 +71,11 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 .headline span { display: block; white-space: nowrap; }
 .hero .lead { margin: 0; max-width: 30em; font-size: clamp(16px, 4.2cqi, 19px); line-height: 1.85; font-weight: 500; color: #F1F8F3; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+/* QR は PC で見た人が iPhone で読むための物。スマホは自分の画面を読めないので、横に広い画面でだけ出す。
+   絵の白の縁（4 マス）が札の余白を兼ねる */
+.qr { display: none; margin: 0; flex-direction: column; align-items: center; padding-bottom: 12px; background: #FFFFFF; border-radius: 8px; box-shadow: 0 6px 0 rgba(14, 26, 18, 0.25); }
+.qr figcaption { color: var(--ink); font-size: 12px; font-weight: 800; white-space: nowrap; }
+@media (min-width: 960px) { .qr { display: flex; } }
 .hero-shot { flex: 1 1 360px; min-width: 0; margin: 0; display: flex; justify-content: center; }
 .hero-shot div { position: relative; width: 100%; max-width: 400px; transform: rotate(2deg); }
 .hero-shot img { width: 100%; aspect-ratio: 886 / 990; object-fit: cover; border-radius: 10px; border: 6px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 30px 60px rgba(6, 32, 16, 0.45); }
@@ -112,9 +116,8 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 
 /* トップ：最後の段 */
 .get { align-items: center; gap: 22px; text-align: center; }
-.get img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 24px rgba(14, 26, 18, 0.18); }
+.get > img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 24px rgba(14, 26, 18, 0.18); }
 .get .display { font-size: clamp(28px, 6vw, 40px); white-space: nowrap; }
-.get .note { color: var(--text); }
 
 /* 規約などの文書のページ（Markdown から作る） */
 .doc { max-width: 760px; padding-top: 48px; padding-bottom: 88px; font-size: 16px; line-height: 1.9; color: var(--text); word-break: normal; text-wrap: pretty; }

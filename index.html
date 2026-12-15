@@ -2,6 +2,8 @@
 layout: default
 home: true
 title: ダブルスイング（DoubleSwing）｜ゴルフの弾道測定・スイング分析アプリ
+# App Store のバッジのリンク。印（ct=site）を付け、App Store Connect でサイトから入れた人を分けて見る
+app_store_link: https://apps.apple.com/app/apple-store/id6813794473?pt=129317212&ct=site&mt=8
 ---
 <section class="band hero">
 <div class="wrap hero-body">
@@ -10,8 +12,11 @@ title: ダブルスイング（DoubleSwing）｜ゴルフの弾道測定・ス�
 <p class="display headline"><span>iPhone が、</span><span>弾道測定器に。</span></p>
 <p class="lead">ゴルフ練習場で<wbr>後ろから<wbr>撮るだけで、<wbr>1&#160;球ごとの<wbr>飛距離が<wbr>わかり、<wbr>好きな<wbr>スイングと<wbr>並べて<wbr>比べられます。</p>
 <div class="cta">
-<a class="button" href="https://apps.apple.com/app/id6813794473">App Store で見る</a>
-<span class="note">iOS&#160;26 以降の iPhone</span>
+<!-- App Store のバッジは Apple のマーケティングツールの日本語版をそのまま使う（色・字を変えない）。緑の帯の上は白、白い地の上は黒 -->
+<a href="{{ page.app_store_link | escape }}"><img src="/img/app-store-badge-ja-white.svg" width="158" height="58" alt="App Store からダウンロード"></a>
+<!-- PC で見た人が iPhone で読む QR。中身は印 site_qr のリンクで、バッジと分けて数える（作り直し方は _tools/qr.swift の頭）。
+     1 マス 4 画素（白の縁を入れて 45 マス × 4 = 180）にして、マスの太さをそろえる -->
+<figure class="qr"><img src="/img/qr-app-store.svg" width="180" height="180" alt="App Store のダブルスイングのページを開く QR コード"><figcaption>iPhone のカメラで読み取る</figcaption></figure>
 </div>
 </div>
 <figure class="hero-shot"><div>
@@ -82,8 +87,7 @@ title: ダブルスイング（DoubleSwing）｜ゴルフの弾道測定・ス�
 <section class="wrap section get">
 <img src="/img/icon.png" alt="">
 <p class="display">ダブルスイング</p>
-<a class="button green" href="https://apps.apple.com/app/id6813794473">App Store で見る</a>
-<span class="note">iOS&#160;26 以降の iPhone</span>
+<a href="{{ page.app_store_link | escape }}"><img src="/img/app-store-badge-ja-black.svg" width="158" height="58" alt="App Store からダウンロード"></a>
 </section>
 
 <!-- 検索エンジン向けの、サイトとアプリの情報 -->
