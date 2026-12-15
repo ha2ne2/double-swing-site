@@ -2,7 +2,7 @@
 // QR の中身は、印 site_qr の付いた App Store のキャンペーンリンク（サイトのバッジの印 site と分けて、App Store Connect でどちらから入れたかを見る）。
 //
 // 使い方（サイトのリポジトリのフォルダで）：
-//   swift _tools/qr.swift 'https://apps.apple.com/app/apple-store/id6813794473?pt=129317212&ct=site_qr&mt=8' img/qr-app-store.svg
+//   swift _tools/qr.swift 'https://apps.apple.com/jp/app/id6813794473?pt=129317212&ct=site_qr&mt=8' img/qr-app-store.svg
 //
 // 絵は 1 マスを 1 単位にした SVG で、周りに決まりどおりの白の縁を 4 マス付ける（今の URL で 37 マス、縁を入れて 45 マス）。
 // 書いた後に Vision で読み、入れた URL と同じかを出す。
