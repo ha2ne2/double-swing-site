@@ -47,8 +47,6 @@ main { flex: 1; }
 
 /* 共通の部品 */
 .display { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.3; }
-.num { font-family: var(--number); font-style: italic; font-weight: 800; font-size: 18px; letter-spacing: 0.06em; color: #C62A23; }
-.band .num { color: #FFFFFF; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   min-height: 58px; padding: 0 30px; border-radius: 8px;
@@ -64,16 +62,16 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 
 /* トップ：最初の段 */
 .hero { overflow-x: clip; }
-.hero-body { padding-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; }
-.hero-copy { flex: 1 1 460px; min-width: 0; container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+.hero-body { padding-top: clamp(12px, 2.5vw, 32px); display: flex; flex-wrap: wrap; align-items: center; gap: 36px 64px; }
+.hero-copy { flex: 1 1 460px; min-width: 0; container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(20px, 2.1vw, 26px); }
 .hero-copy h1 { margin: 0; background: var(--ink); font-size: 15px; font-weight: 800; letter-spacing: 0.06em; padding: 6px 12px; border-radius: 4px; }
 .headline { line-height: 1.2; font-size: clamp(34px, 12.4cqi, 92px); }
 .headline span { display: block; white-space: nowrap; }
-.hero .lead { margin: 0; max-width: 30em; font-size: clamp(16px, 4.2cqi, 19px); line-height: 1.85; font-weight: 500; color: #F1F8F3; }
+.hero .lead { margin: 0; max-width: 30em; font-size: clamp(16px, 4.2cqi, 19px); line-height: 1.7; font-weight: 500; color: #F1F8F3; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 /* QR は PC で見た人が iPhone で読むための物。スマホは自分の画面を読めないので、横に広い画面でだけ出す。
    絵の白の縁（4 マス）が札の余白を兼ねる */
-.qr { display: none; margin: 0; flex-direction: column; align-items: center; padding-bottom: 12px; background: #FFFFFF; border-radius: 8px; box-shadow: 0 6px 0 rgba(14, 26, 18, 0.25); }
+.qr { display: none; overflow: hidden; margin: 0; flex-direction: column; align-items: center; padding-bottom: 12px; background: #FFFFFF; border-radius: 8px; box-shadow: 0 6px 0 rgba(14, 26, 18, 0.25); }
 .qr figcaption { color: var(--ink); font-size: 12px; font-weight: 800; white-space: nowrap; }
 @media (min-width: 960px) { .qr { display: flex; } }
 .hero-shot { flex: 1 1 360px; min-width: 0; margin: 0; display: flex; justify-content: center; }
@@ -92,32 +90,49 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
   .flight circle { animation: none; opacity: 1; }
 }
 
-/* トップ：できること */
-.section { padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(64px, 8vw, 104px); display: flex; flex-direction: column; gap: 40px; }
-.features h2 { font-size: clamp(30px, 4vw, 44px); }
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; }
-.feature { display: flex; flex-direction: column; gap: 14px; }
-.feature-shot { position: relative; margin-bottom: 4px; }
-.feature-shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+/* トップ：段の共通の形。白い段が続くときは、間を 1 つ分にする */
+.section { padding-top: clamp(52px, 8vw, 104px); padding-bottom: clamp(52px, 8vw, 104px); display: flex; flex-direction: column; gap: clamp(24px, 3.2vw, 40px); }
+.section + .section { padding-top: 0; }
+.section h2 { font-size: clamp(30px, 4vw, 44px); }
+.section-head { display: flex; flex-direction: column; gap: 12px; }
+.section-head p, .feature p, .voice blockquote { margin: 0; font-size: 16px; line-height: 1.7; color: var(--text); }
+.band .section-head p { max-width: 34em; font-weight: 500; color: #F1F8F3; }
+
+/* トップ：できること。絵は 3 枚とも同じ形に切り出した物を置く（作り方は swing-duet の docs/guides/site.md「トップの絵」） */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 44px 28px; }
+.feature { display: flex; flex-direction: column; gap: 12px; }
+.feature h3 { margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: 24px; font-weight: 800; line-height: 1.4; }
+.num { font-family: var(--number); font-style: italic; font-size: 28px; line-height: 1; color: #C62A23; }
+.feature-shot { position: relative; }
+.feature-shot img { width: 100%; aspect-ratio: 886 / 825; border-radius: 10px; }
 .stat { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: baseline; gap: 4px; background: var(--ink); color: #FFFFFF; padding: 4px 14px 6px; border-radius: 6px; font-family: var(--number); font-style: italic; font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; }
 .stat small { font-size: 22px; color: #FF5A50; }
-.stat small.jp { font-family: var(--jp); font-style: normal; }
-.feature h3 { margin: 0; font-size: 24px; font-weight: 800; }
-.feature p { margin: 0; font-size: 16px; line-height: 1.85; color: var(--text); }
 
 /* トップ：ゲーム */
-.games-head { display: flex; flex-direction: column; gap: 16px; }
-.games h2 { font-size: clamp(30px, 4.4vw, 52px); }
-.games .lead { margin: 0; max-width: 34em; font-size: 17px; line-height: 1.85; font-weight: 500; color: #F1F8F3; }
 .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 28px 20px; }
 .game { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .game img { width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: 24px; border: 5px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 20px 40px rgba(6, 32, 16, 0.35); }
 .game figcaption { background: var(--ink); font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 4px; white-space: nowrap; }
 
+/* トップ：使った人の声 */
+.voice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.voice { margin: 0; padding: clamp(18px, 1.9vw, 24px) clamp(20px, 1.9vw, 24px); display: flex; flex-direction: column; gap: 8px; background: #F3F7F4; border-radius: 10px; }
+.stars { color: #E08A00; font-size: 18px; line-height: 1; letter-spacing: 0.1em; }
+.voice h3 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.4; }
+.voice figcaption { margin-top: auto; font-size: 14px; color: var(--text); }
+
 /* トップ：最後の段 */
 .get { align-items: center; gap: 22px; text-align: center; }
 .get > img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 24px rgba(14, 26, 18, 0.18); }
 .get .display { font-size: clamp(28px, 6vw, 40px); white-space: nowrap; }
+/* バッジの下の、光るボタン。アプリの星のぼりの下のボタンと同じ金色で、3 秒おきに光の帯が左から右へ走る（押す所だと気づくように）。
+   バッジを光らせずに別のボタンを足すのは、Apple がバッジを動かすことを禁じているため */
+.store { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 64px; padding: 0 clamp(12px, 5.6vw, 28px); border-radius: 20px; background: #F5C542; color: #0A1730; font-size: clamp(18px, 5.4vw, 21px); font-weight: 800; text-decoration: none; white-space: nowrap; }
+.store::after { content: ""; position: absolute; top: -30%; left: -92px; width: 64px; height: 160%; transform: rotate(20deg); background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); animation: shine 3s linear 0.4s infinite; }
+@keyframes shine { 25%, 100% { left: calc(100% + 28px); } }
+@media (prefers-reduced-motion: reduce) { .store::after { animation: none; } }
+/* 白い地の上では、札の縁を線で出す */
+.get .qr { box-shadow: 0 0 0 1px var(--line); }
 
 /* 規約などの文書のページ（Markdown から作る） */
 .doc { max-width: 760px; padding-top: 48px; padding-bottom: 88px; font-size: 16px; line-height: 1.9; color: var(--text); word-break: normal; text-wrap: pretty; }
