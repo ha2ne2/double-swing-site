@@ -123,9 +123,9 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 
 /* トップ：最後の段 */
 .get { align-items: center; gap: 22px; text-align: center; }
-.get > img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 24px rgba(14, 26, 18, 0.18); }
+.get > img { width: 136px; height: 136px; border-radius: 31px; box-shadow: 0 10px 24px rgba(14, 26, 18, 0.18); }
 .get .display { font-size: clamp(28px, 6vw, 40px); white-space: nowrap; }
-/* バッジの下の、光るボタン。アプリの星のぼりの下のボタンと同じ金色で、3 秒おきに光の帯が左から右へ走る（押す所だと気づくように）。
+/* App Store を開く、光るボタン。アプリの星のぼりの下のボタンと同じ金色で、3 秒おきに光の帯が左から右へ走る（押す所だと気づくように）。
    バッジを光らせずに別のボタンを足すのは、Apple がバッジを動かすことを禁じているため */
 .store { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 64px; padding: 0 clamp(12px, 5.6vw, 28px); border-radius: 20px; background: #F5C542; color: #0A1730; font-size: clamp(18px, 5.4vw, 21px); font-weight: 800; text-decoration: none; white-space: nowrap; }
 .store::after { content: ""; position: absolute; top: -30%; left: -92px; width: 64px; height: 160%; transform: rotate(20deg); background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); animation: shine 3s linear 0.4s infinite; }
@@ -133,6 +133,9 @@ button.button { border: 0; font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .store::after { animation: none; } }
 /* 白い地の上では、札の縁を線で出す */
 .get .qr { box-shadow: 0 0 0 1px var(--line); }
+/* 公式のインスタと X。マークは 2 社が配っている物で、色も形も変えない（2 社の決まり） */
+.sns { display: flex; gap: 24px; margin-top: 12px; }
+.sns a { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; }
 
 /* 規約などの文書のページ（Markdown から作る） */
 .doc { max-width: 760px; padding-top: 48px; padding-bottom: 88px; font-size: 16px; line-height: 1.9; color: var(--text); word-break: normal; text-wrap: pretty; }

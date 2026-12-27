@@ -5,6 +5,9 @@ title: ダブルスイング（DoubleSwing）｜ゴルフの弾道測定・ス�
 # App Store のバッジとボタンのリンク。印（ct=site）を付け、App Store Connect でサイトから入れた人を分けて見る。
 # 日本の店だけで配るので /jp/ を付ける（形の決まりは swing-duet の docs/guides/ad-campaigns.md「リンクを作る」）
 app_store_link: https://apps.apple.com/jp/app/id6813794473?pt=129317212&ct=site&mt=8
+# 公式のインスタと X。最後の段のマークのリンクと、検索エンジン向けの情報の両方がこれを使う
+instagram: https://www.instagram.com/doubleswing_app/
+x: https://x.com/DoubleSwing_app
 ---
 <section class="band hero">
 <div class="wrap hero-body">
@@ -122,9 +125,13 @@ app_store_link: https://apps.apple.com/jp/app/id6813794473?pt=129317212&ct=site&
 <section class="wrap section get">
 <img src="/img/icon.png" alt="">
 <p class="display">ダブルスイング</p>
-<a href="{{ page.app_store_link | escape }}"><img src="/img/app-store-badge-ja-black.svg" width="158" height="58" alt="App Store からダウンロード"></a>
 <a class="store" href="{{ page.app_store_link | escape }}">App Store でダウンロード</a>
+<a href="{{ page.app_store_link | escape }}"><img src="/img/app-store-badge-ja-black.svg" width="158" height="58" alt="App Store からダウンロード"></a>
 <figure class="qr"><img src="/img/qr-app-store.svg" width="180" height="180" alt="App Store のダブルスイングのページを開く QR コード"><figcaption>iPhone のカメラで読み取る</figcaption></figure>
+<nav class="sns">
+<a href="{{ page.instagram }}" rel="me"><img src="/img/instagram-glyph.png" width="44" height="44" alt="ダブルスイングの Instagram"></a>
+<a href="{{ page.x }}" rel="me"><img src="/img/x-logo.png" width="37" height="38" alt="ダブルスイングの X"></a>
+</nav>
 </section>
 
 <!-- 検索エンジン向けの、サイトとアプリの情報 -->
@@ -142,6 +149,7 @@ app_store_link: https://apps.apple.com/jp/app/id6813794473?pt=129317212&ct=site&
       "applicationCategory": "SportsApplication",
       "url": "https://apps.apple.com/jp/app/id6813794473",
       "image": "{{ site.url }}/img/icon.png",
+      "sameAs": ["{{ page.instagram }}", "{{ page.x }}"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
     }
   ]
